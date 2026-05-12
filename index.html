@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>TheLens.one — Visibility Gap Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#09090b;
+  --surface:#111114;
+  --surface2:#18181c;
+  --border:#2a2a32;
+  --border2:#333340;
+  --text:#f0ece4;
+  --muted:#8a8795;
+  --gold:#d4b47a;
+  --gold-dim:rgba(212,180,122,0.12);
+  --gold-glow:rgba(212,180,122,0.06);
+  --red:#d48a8a;
+  --red-dim:rgba(212,138,138,0.1);
+  --green:#7ed4a0;
+  --green-dim:rgba(126,212,160,0.1);
+  --amber:#d4a06a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.65;min-height:100vh;overflow-x:hidden;font-size:16px}
+.page{max-width:700px;margin:0 auto;padding:4rem 2rem 6rem;position:relative}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes barGrow{from{width:0}to{width:var(--w)}}
+.a{opacity:0;animation:fadeUp 0.7s forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}.d5{animation-delay:.5s}.d6{animation-delay:.6s}.d7{animation-delay:.7s}.d8{animation-delay:.8s}.d9{animation-delay:.9s}.d10{animation-delay:1s}
+
+/* ── HERO ── */
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;font-weight:500}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,6vw,3.8rem);font-weight:400;line-height:1.08;color:var(--text);margin-bottom:1.25rem}
+h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:16px;color:var(--muted);max-width:520px;line-height:1.8;margin-bottom:2.5rem}
+.divider{height:1px;background:var(--border);margin:2.5rem 0}
+
+/* ── LABELS & BODY ── */
+.slabel{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;font-weight:500}
+.body-text{font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:1.25rem}
+.body-text strong{color:var(--text);font-weight:600}
+.body-text em{font-style:italic;color:var(--gold)}
+
+/* ── BARS ── */
+.bar-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:8px}
+.bar-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:12px}
+.bar-name{font-size:14px;color:var(--text);font-weight:500;line-height:1.4}
+.bar-pct{font-size:13px;color:var(--gold);font-weight:600;white-space:nowrap}
+.bar-track{height:4px;background:var(--border2);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;animation:barGrow 1.4s cubic-bezier(.4,0,.2,1) forwards;width:0}
+.bar-fill.g{background:var(--gold)}.bar-fill.r{background:var(--red)}.bar-fill.am{background:var(--amber)}
+.bar-note{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+/* ── METRICS ── */
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1.5rem 0}
+.metric-cell{background:var(--surface);padding:1.5rem 1rem;text-align:center}
+.metric-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:400;color:var(--gold);display:block;line-height:1}
+.metric-label{font-size:12px;color:var(--muted);margin-top:6px;display:block;line-height:1.4}
+
+/* ── CALLOUT ── */
+.callout{background:var(--gold-dim);border:1px solid rgba(212,180,122,.25);border-radius:10px;padding:18px 20px;font-size:15px;color:var(--text);line-height:1.75;margin:1.5rem 0}
+.callout strong{color:var(--gold);font-weight:600}
+
+/* ── SEARCH BLOCKS ── */
+.search-block{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.search-query{background:var(--surface);padding:12px 18px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;line-height:1.4}
+.search-query::before{content:'⌕';font-size:16px;color:var(--gold)}
+.search-result{display:flex;align-items:center;justify-content:space-between;padding:11px 18px;border-bottom:1px solid var(--border);background:var(--surface2);font-size:14px}
+.search-result:last-child{border-bottom:none}
+.result-name{color:var(--text);font-weight:500}
+.badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;letter-spacing:.04em}
+.b-shown{background:var(--green-dim);color:var(--green)}
+.b-miss{background:var(--red-dim);color:var(--red)}
+.search-verdict{padding:12px 18px;font-size:14px;color:var(--red);background:var(--surface);border-top:1px solid var(--border);line-height:1.5}
+
+/* ── COMPARISON ── */
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1.5rem 0}
+.comp-col{background:var(--surface);padding:1.5rem}
+.comp-col.right{background:var(--surface2)}
+.comp-head{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-weight:600}
+.comp-head.old{color:var(--muted)}.comp-head.new{color:var(--gold)}
+.cdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.comp-row{font-size:13px;color:var(--muted);padding:9px 0;border-bottom:1px solid var(--border);line-height:1.55}
+.comp-row:last-child{border-bottom:none}
+.comp-row strong{color:var(--text);font-weight:600;display:block;font-size:12px;margin-bottom:2px;text-transform:uppercase;letter-spacing:.04em}
+
+/* ── DIFF ITEMS ── */
+.diff-item{display:flex;gap:16px;padding:16px 18px;border:1px solid var(--border);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.diff-icon{font-size:1.1rem;line-height:1;padding-top:3px;flex-shrink:0;width:22px;text-align:center;color:var(--gold)}
+.diff-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:5px}
+.diff-desc{font-size:14px;color:var(--muted);line-height:1.7}
+.diff-tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;margin-top:7px;font-weight:600;background:var(--gold-dim);color:var(--gold);letter-spacing:.04em}
+
+/* ── CTA ── */
+.cta{background:var(--surface);border:1px solid var(--gold);border-radius:14px;padding:3rem 2rem;text-align:center;margin-top:3rem;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,var(--gold-glow),transparent 60%);pointer-events:none}
+.cta-price{font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:400;color:var(--gold);line-height:1;margin-bottom:.25rem}
+.cta-sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem;font-weight:500}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;color:var(--text);margin-bottom:.75rem}
+.cta-title em{font-style:italic;color:var(--gold)}
+.cta-desc{font-size:15px;color:var(--muted);max-width:400px;margin:0 auto 2rem;line-height:1.85}
+.cta-btn{display:inline-block;background:var(--gold);color:#09090b;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;padding:14px 36px;border-radius:6px;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:opacity .2s}
+.cta-btn:hover{opacity:.85}
+.cta-fine{font-size:13px;color:var(--muted);margin-top:1.25rem;letter-spacing:.04em}
+
+/* ── FOOTER ── */
+.footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--border);text-align:center;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.footer a{color:var(--gold);text-decoration:none}
+
+@media(max-width:520px){
+  h1{font-size:2.2rem}
+  .metric-num{font-size:2rem}
+  .comp{grid-template-columns:1fr}
+  .comp-col.right{border-top:1px solid var(--border)}
+  .page{padding:2.5rem 1.25rem 5rem}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="eyebrow a d1">TheLens.one · Visibility Gap Report · May 2026</div>
+  <h1 class="a d2">A Great Product<br><em>Deserves To Be Seen.</em></h1>
+  <p class="hero-sub a d3">Search is shifting fast — and the tools getting found by AI engines aren't the best ones, they're the ones built to be cited. Here's where TheLens.one stands today, what the data says about where search is going, and what intentional GEO looks like for a product this distinct.</p>
+
+  <div class="divider"></div>
+
+  <div class="slabel a d3">The search shift — live data</div>
+
+  <p class="body-text a d4">The wellness and self-awareness tools market is growing — <strong>journal app market projected at $300M by 2035, 11.5% CAGR.</strong> But the more important shift is in <em>how people find tools inside that market.</em> The search behaviour that fills it is moving quietly away from Google — and most founders haven't noticed yet.</p>
+
+  <div class="a d4">
+    <div class="bar-card">
+      <div class="bar-label"><span class="bar-name">Google daily queries</span><span class="bar-pct">~8.5B</span></div>
+      <div class="bar-track"><div class="bar-fill g" style="--w:100%;animation-delay:.5s"></div></div>
+      <div class="bar-note">Still dominant — but website clicks dropped from 44% → 31% in one year as AI Overviews absorb the traffic</div>
+    </div>
+    <div class="bar-card">
+      <div class="bar-label"><span class="bar-name">ChatGPT daily queries — 65% are search-intent</span><span class="bar-pct">~2.5B</span></div>
+      <div class="bar-track"><div class="bar-fill g" style="--w:29%;animation-delay:.65s"></div></div>
+      <div class="bar-note">96% lower click-through than Google — but converts 4.4× better when it does refer a user — Semrush 2026</div>
+    </div>
+    <div class="bar-card">
+      <div class="bar-label"><span class="bar-name">AI chatbot referral traffic growth YoY</span><span class="bar-pct">+357%</span></div>
+      <div class="bar-track"><div class="bar-fill am" style="--w:82%;animation-delay:.8s"></div></div>
+      <div class="bar-note">1.1 billion website visits via AI chatbots in June 2025 alone — Similarweb Generative AI Report</div>
+    </div>
+    <div class="bar-card">
+      <div class="bar-label"><span class="bar-name">Gen Z using AI as first stop for research</span><span class="bar-pct">35%</span></div>
+      <div class="bar-track"><div class="bar-fill g" style="--w:35%;animation-delay:.95s"></div></div>
+      <div class="bar-note">vs. 19% millennials, 7% Gen X — Gartner 2026. TheLens's audience skews introspective and AI-native.</div>
+    </div>
+    <div class="bar-card">
+      <div class="bar-label"><span class="bar-name">Google searches ending without a click</span><span class="bar-pct">69%</span></div>
+      <div class="bar-track"><div class="bar-fill r" style="--w:69%;animation-delay:1.1s"></div></div>
+      <div class="bar-note">Up from 56% the year before — AI Overviews absorbing traffic SEO used to earn — Similarweb 2025</div>
+    </div>
+  </div>
+
+  <div class="callout a d5"><strong>The implication:</strong> Optimising only for Google rankings means optimising for a shrinking share of how TheLens's audience actually finds tools. The question is no longer just "do I rank?" — it's "does AI recommend me when someone asks the exact question I answer better than anyone?"</div>
+
+  <div class="divider"></div>
+
+  <div class="slabel a d5">What we searched · what came back</div>
+  <p class="body-text a d5">Three searches using TheLens's own language — the exact words someone deeply resonating with this product would type into ChatGPT or Google.</p>
+
+  <div class="search-block a d5">
+    <div class="search-query">"non-clinical self-awareness tool without frameworks"</div>
+    <div class="search-result"><span class="result-name">Reflection App</span><span class="badge b-shown">Recommended</span></div>
+    <div class="search-result"><span class="result-name">Day One</span><span class="badge b-shown">Recommended</span></div>
+    <div class="search-result"><span class="result-name">Rosebud</span><span class="badge b-shown">Recommended</span></div>
+    <div class="search-result"><span class="result-name">Stoic</span><span class="badge b-shown">Recommended</span></div>
+    <div class="search-result"><span class="result-name" style="color:var(--muted)">TheLens.one</span><span class="badge b-miss">Not found</span></div>
+    <div class="search-verdict">Every competitor surfaced. TheLens didn't — despite this being the closest description of what it actually does.</div>
+  </div>
+
+  <div class="search-block a d6">
+    <div class="search-query">"somatic self-reflection tool for clearer awareness"</div>
+    <div class="search-result"><span class="result-name">Somyn Journal</span><span class="badge b-shown">Recommended</span></div>
+    <div class="search-result"><span class="result-name">Reflection App</span><span class="badge b-shown">Recommended</span></div>
+    <div class="search-result"><span class="result-name">Rosebud</span><span class="badge b-shown">Recommended</span></div>
+    <div class="search-result"><span class="result-name" style="color:var(--muted)">TheLens.one</span><span class="badge b-miss">Not found</span></div>
+    <div class="search-verdict">"Somatic" is TheLens's most distinctive and ownable word. Still invisible.</div>
+  </div>
+
+  <div class="search-block a d7">
+    <div class="search-query">"tool that shows patterns in how I feel without telling me what to do"</div>
+    <div class="search-result"><span class="result-name">InnerRadar</span><span class="badge b-shown">Recommended</span></div>
+    <div class="search-result"><span class="result-name">Imotara</span><span class="badge b-shown">Recommended</span></div>
+    <div class="search-result"><span class="result-name">MoodZen</span><span class="badge b-shown">Recommended</span></div>
+    <div class="search-result"><span class="result-name" style="color:var(--muted)">TheLens.one</span><span class="badge b-miss">Not found</span></div>
+    <div class="search-verdict">The most natural way a real user would describe what they're looking for. Still not there.</div>
+  </div>
+
+  <div class="metric-grid a d7">
+    <div class="metric-cell"><span class="metric-num">0/3</span><span class="metric-label">Searches where TheLens appeared</span></div>
+    <div class="metric-cell"><span class="metric-num">0</span><span class="metric-label">Google results linking to thelens.one</span></div>
+    <div class="metric-cell"><span class="metric-num">12+</span><span class="metric-label">Competitors recommended in its place</span></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="slabel a d7">Why automated tools won't close this gap</div>
+
+  <p class="body-text a d7">Platforms like Firsto.co do one thing well: <strong>SEO-optimised launch visibility for a single day.</strong> They're built around Google indexing and backlinks — the 2020 playbook. But 69% of Google searches now end without a click. And the person most likely to love TheLens isn't typing keywords into a search box — they're asking ChatGPT a question in their own words, at night, looking for something that actually understands them.</p>
+
+  <p class="body-text a d8">Automated GEO tools have the same problem in reverse. They optimise for generic signals: schema tags, directory submissions, meta rewrites. What they cannot do is understand <strong>why TheLens is different</strong> and encode that into content AI engines actually cite. Research from Princeton and Georgia Tech (2024) shows the highest-performing GEO method isn't keyword optimisation — it's <em>Statistics Addition</em> and <em>contextual quotation</em> — content built around specificity and authority. That requires intentional work, not automation.</p>
+
+  <div class="comp a d8">
+    <div class="comp-col">
+      <div class="comp-head old"><span class="cdot" style="background:var(--muted)"></span>Automated / launch-only</div>
+      <div class="comp-row"><strong>Approach</strong>Generic schema + directory blasts</div>
+      <div class="comp-row"><strong>Reach</strong>Google only — misses ChatGPT, Perplexity, Copilot</div>
+      <div class="comp-row"><strong>Lifespan</strong>One-day spike, then baseline</div>
+      <div class="comp-row"><strong>Messaging</strong>Platform-generic, not brand-specific</div>
+      <div class="comp-row"><strong>AI citation</strong>Possible by accident, not design</div>
+      <div class="comp-row"><strong>TheLens fit</strong>Weak — misses what's actually unique</div>
+    </div>
+    <div class="comp-col right">
+      <div class="comp-head new"><span class="cdot" style="background:var(--gold)"></span>Intentional SEO + GEO</div>
+      <div class="comp-row"><strong>Approach</strong>Built around TheLens's actual language</div>
+      <div class="comp-row"><strong>Reach</strong>Google + ChatGPT + Perplexity + Copilot + Claude</div>
+      <div class="comp-row"><strong>Lifespan</strong>Compounds — authority builds over time</div>
+      <div class="comp-row"><strong>Messaging</strong>Somatic, non-prescriptive, body-first</div>
+      <div class="comp-row"><strong>AI citation</strong>Structured so AI cites TheLens by design</div>
+      <div class="comp-row"><strong>TheLens fit</strong>Full — gap closes because product is distinct</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="slabel a d8">What intentional GEO looks like for TheLens</div>
+
+  <div class="diff-item a d8">
+    <div class="diff-icon">◎</div>
+    <div>
+      <div class="diff-title">llms.txt — written in TheLens's voice</div>
+      <div class="diff-desc">Not boilerplate. A file that tells ChatGPT and Perplexity exactly what makes TheLens different — somatic axis, awareness axis, body-first reflection, non-prescriptive — in the language TheLens already owns. Most competitors don't have this. First-mover advantage in an emerging category compounds fast.</div>
+      <span class="diff-tag">30 min · outsized impact</span>
+    </div>
+  </div>
+
+  <div class="diff-item a d9">
+    <div class="diff-icon">◎</div>
+    <div>
+      <div class="diff-title">Trend-mapped answer content</div>
+      <div class="diff-desc">Wellness journaling peaked at Google interest score 83 in Feb 2026. "Somatic self-reflection" is emerging and not yet saturated — TheLens can own this category before competitors arrive. Writing direct, question-answering content now creates first-mover citation authority in a space TheLens actually owns.</div>
+      <span class="diff-tag">Trend-aligned · GEO content</span>
+    </div>
+  </div>
+
+  <div class="diff-item a d9">
+    <div class="diff-icon">◎</div>
+    <div>
+      <div class="diff-title">Schema that names the right category</div>
+      <div class="diff-desc">TheLens currently has no JSON-LD schema. Adding SoftwareApplication markup with the correct category and description tells AI engines this is a self-awareness tool — not a journaling app, not a mood tracker. That distinction is everything when someone searches for exactly what TheLens is.</div>
+      <span class="diff-tag">Technical · foundational</span>
+    </div>
+  </div>
+
+  <div class="diff-item a d10">
+    <div class="diff-icon">◎</div>
+    <div>
+      <div class="diff-title">Targeted placement — not mass submission</div>
+      <div class="diff-desc">ChatGPT cites Reddit and Wikipedia most. Perplexity favours Reddit, LinkedIn, G2. Five or six right placements outperform fifty generic ones. The work is knowing which directories AI engines actually pull from — and writing copy that earns citations, not just listings.</div>
+      <span class="diff-tag">GEO · citation signals</span>
+    </div>
+  </div>
+
+  <div class="diff-item a d10">
+    <div class="diff-icon">◎</div>
+    <div>
+      <div class="diff-title">Meta copy rewritten in owned language</div>
+      <div class="diff-desc">Current meta: "manages 1 data type including reflections" — a platform-generated placeholder. It needs the words people actually search: somatic, non-clinical, body-first, patterns, awareness. One rewrite, immediate signal improvement on both Google and AI engines.</div>
+      <span class="diff-tag">Quick win · SEO + GEO</span>
+    </div>
+  </div>
+
+  <div class="cta a d10">
+    <div class="cta-price">$199</div>
+    <div class="cta-sub">One-time payment · No retainer · No fluff</div>
+    <div class="cta-title">Make TheLens <em>findable</em></div>
+    <p class="cta-desc">Complete SEO + GEO setup built intentionally around what makes TheLens distinct — not a template, not automation. Done once. Works permanently. The people already searching for what you built will finally find it.</p>
+    <a class="cta-btn" href="https://twitter.com/messages/compose?recipient_id=SajjadSDA" target="_blank">Reply to get started</a>
+    <div class="cta-fine">After your Firsto.co launch · whenever you're ready</div>
+  </div>
+
+  <div class="footer">
+    Prepared for <a href="https://thelens.one" target="_blank">TheLens.one</a> · by <a href="https://x.com/prolificVA" target="_blank">Prolific VA</a> · May 2026
+  </div>
+
+</div>
+</body>
+</html>
